@@ -1,0 +1,56 @@
+spring:
+  batch:
+    jdbc:
+      initialize-schema: always
+    job:
+      enabled: false
+    extractImportTridion:
+      schedule: ${CRON_EXP:* * * * * MON-FRI}  # Esegue tutti i giorni lavorativi alle 01:30 AM
+
+tridion:
+  url: "http://tridion.example.com/api"
+  username: "tridionUser"
+  password: "${TRIDION_PASSWORD}"
+
+local:
+  storagePath: "/local/path/to/metadata"
+
+reftech:
+  feedbackPath: "/path/for/feedback/report"
+
+beInformed:
+  verifyEndpoint: "/api/beinformed/metadata-verification"
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/sat
+    username: root
+    password: abcd1234
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+#  datasource:
+#    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/sat}
+#    username: ${DATABASE_USERNAME:postgres}
+#    password: ${DATABASE_PASSWORD:postgres}
+#    driver-class-name: ${DATABASE_CLASS_NAME:org.postgresql.Driver}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+      show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: true
+        jdbc:
+          batch_size: 20
+
+  main:
+    allow-bean-definition-overriding: true
+    allow-circular-references: true
+
+aws:
+  s3:
+    bucket-name: your-bucket-name
+    region: your-region
+    access-key: ${AWS_ACCESS_KEY}
+    secret-key: ${AWS_SECRET_KEY}

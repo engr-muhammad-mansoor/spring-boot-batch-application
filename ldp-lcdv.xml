@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Items>
+	<Item code="1GO5" level="1">
+		<label>1GO5 (Astra)</label>
+		<Items>
+			<Item code="1GO5-DXD05" level="2">
+				<label>1GO5 | DXD05 (MHEV DRIVE TRAIN)</label>
+			</Item>
+			<Item code="1GO5-DXD03" level="2">
+				<label>1GO5 | DXD03 (PHEV DRIVE TRAIN)</label>
+			</Item>
+			<Item code="1GO5-DXD00" level="2">
+				<label>1GO5 | DXD00 (INTERNAL COMBUSTION DRIVE TRAIN)</label>
+			</Item>
+			<Item code="1GO5-DCX01" level="2">
+				<label>1GO5 | DCX01 (LEFT-HAND DRIVE)</label>
+			</Item>
+			<Item code="1GO5-DCX02" level="2">
+				<label>1GO5 | DCX02 (RIGHT HAND DRIVE)</label>
+			</Item>
+			<Item code="1GO5-B0FM5" level="2">
+				<label>1GO5 | B0FM5 (EB2ADTS_I UE64 1.2 L PETROL)</label>
+			</Item>
+			<Item code="1GO5-B0FNN" level="2">
+				<label>1GO5 | B0FNN (EB2ADT/EU63 1200 3 CYL PETROL)</label>
+			</Item>
+			<Item code="1GO5-B0FI2" level="2">
+				<label>1GO5 | B0FI2 (EB2ADTS_I UE63 1.2 PETROL)</label>
+			</Item>
+		</Items>
+	</Item>
+	<Item code="1CLE" level="1">
+		<label>1CLE (C4 - C41)</label>
+		<Items>
+			<Item code="1CLE-DXD04" level="2">
+				<label>1CLE | DXD04 (ELECTRIC DRIVE TRAIN)</label>
+			</Item>
+			<Item code="1CLE-DAR20" level="2">
+				<label>1CLE | DAR20 (BATTERIE DE TRACTION 54KWH 17S 1P6S NMC811 CATL)</label>
+			</Item>
+			<Item code="1CLE-D6902" level="2">
+				<label>1CLE | D6902 (TBMU CTE2)</label>
+			</Item>
+			<Item code="1CLE-D6903" level="2">
+				<label>1CLE | D6903 (TBMU CTE2 M19)</label>
+			</Item>
+			<Item code="1CLE-DAR24" level="2">
+				<label>1CLE | DAR24 (BATTERIE DE TRACTION 50KWH 18S 1P6S NMC622 CATL NMC622 CATL)</label>
+			</Item>
+		</Items>
+	</Item>
+	<Item code="1SD4" level="1">
+		<label>1SD4 (DS 4 - D41)</label>
+		<Items>
+			<Item code="1SD4-DXD03" level="2">
+				<label>1SD4 | DXD03 (PHEV DRIVE TRAIN)</label>
+			</Item>
+			<Item code="1SD4-B0FIZ" level="2">
+				<label>1SD4 | B0FIZ (EP6FADTXHPE/UE63 1.6 L PETROL)</label>
+			</Item>
+			<Item code="1SD4-DVQ68" level="2">
+				<label>1SD4 | DVQ68 (BOX TYPE EDCT 7 SPEED)</label>
+			</Item>
+			<Item code="1SD4-B0D A5" level="2">
+				<label>1SD4 | B0D (A5 5 DOOR SALOON)</label>
+			</Item>
+		</Items>
+	</Item>
+</Items>
