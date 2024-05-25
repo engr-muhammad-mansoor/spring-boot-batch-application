@@ -8,8 +8,12 @@ module com.accenture.extractimporttridionbatch {
     requires java.sql;
     requires spring.boot.autoconfigure;
     requires spring.boot;
+    requires java.persistence;
+    requires static lombok;
+    requires spring.data.jpa;
+    requires spring.data.commons;
+    requires spring.batch.infrastructure;
 
-
-    opens com.accenture.exportmetadatabatch to javafx.fxml;
-    exports com.accenture.exportmetadatabatch;
+    // Open the package for deep reflection by Spring and unnamed module
+    opens com.accenture.exportmetadatabatch;
 }
