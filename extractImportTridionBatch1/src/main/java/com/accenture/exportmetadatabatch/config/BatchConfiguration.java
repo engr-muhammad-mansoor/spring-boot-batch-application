@@ -1,26 +1,23 @@
 package com.accenture.exportmetadatabatch.config;
 
+import com.accenture.exportmetadatabatch.dtos.FamilleDto;
+import com.accenture.exportmetadatabatch.repositories.MetFamilleRepository;
 
-import com.accenture.exportmetadatabatch.entities.Famille;
-import com.accenture.exportmetadatabatch.entities.Lcdvs;
-import com.accenture.exportmetadatabatch.repositories.FamilleRepository;
-import com.accenture.exportmetadatabatch.repositories.LcdvsRepository;
 import org.springframework.batch.core.Job;
 import org.springframework.batch.core.Step;
-import org.springframework.batch.core.StepContribution;
 import org.springframework.batch.core.configuration.annotation.EnableBatchProcessing;
 import org.springframework.batch.core.configuration.annotation.JobBuilderFactory;
 import org.springframework.batch.core.configuration.annotation.StepBuilderFactory;
-import org.springframework.batch.core.launch.support.RunIdIncrementer;
-import org.springframework.batch.core.scope.context.ChunkContext;
-import org.springframework.batch.core.step.tasklet.Tasklet;
-import org.springframework.batch.core.step.tasklet.TaskletStep;
-import org.springframework.batch.repeat.RepeatStatus;
+import org.springframework.batch.core.configuration.annotation.StepScope;
+import org.springframework.batch.item.ItemProcessor;
+import org.springframework.batch.item.ItemReader;
+import org.springframework.batch.item.ItemWriter;
+import org.springframework.batch.item.support.ListItemReader;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import java.util.ArrayList;
+import java.io.File;
 import java.util.List;
 
 @Configuration
@@ -28,50 +25,84 @@ import java.util.List;
 public class BatchConfiguration {
 
     @Autowired
-    public JobBuilderFactory jobBuilderFactory;
+    private JobBuilderFactory jobBuilderFactory;
 
     @Autowired
-    public StepBuilderFactory stepBuilderFactory;
+    private StepBuilderFactory stepBuilderFactory;
 
     @Autowired
-    private FamilleRepository familleRepository;
+    private MetFamilleRepository metFamilleRepository;
 
     @Autowired
-    private LcdvsRepository lcdvsRepository;
+    private S3Utils s3Utils;
 
     @Bean
-    public Job importJob() {
-        return jobBuilderFactory.get("importJob")
-                .incrementer(new RunIdIncrementer())
-                .flow(step1())
-                .end()
+    public Job exportMetadataJob() {
+        return jobBuilderFactory.get("exportMetadataJob")
+                .start(processFamilleStep())
+                .next(processLcdvsStep())
                 .build();
     }
 
     @Bean
-    public Step step1() {
-        return stepBuilderFactory.get("step1")
-                .tasklet(new Tasklet() {
-                    @Override
-                    public RepeatStatus execute(StepContribution contribution, ChunkContext chunkContext) throws Exception {
-                        List<Famille> familles = familleRepository.findAllFamilles();
-                        List<ItemsLevel1> itemsLevel1List = new ArrayList<>();
-
-                        for (Famille famille : familles) {
-                            List<Lcdvs> lcdvsDtos = lcdvsRepository.findLcdvsByFamilleCode(famille.getCode());
-                            ItemsLevel1 itemsLevel1 = new ItemsLevel1(
-                                    famille.getCode(),
-                                    famille.getLevel(),
-                                    famille.getDescription(),
-                                    lcdvsDtos
-                            );
-                            itemsLevel1List.add(itemsLevel1);
-                        }
-
-                        // Process itemsLevel1List as needed
-                        return RepeatStatus.FINISHED;
-                    }
-                })
+    public Step processFamilleStep() {
+        return stepBuilderFactory.get("processFamilleStep")
+                .<Object[], FamilleDto>chunk(10)
+                .reader(familleReader())
+                .processor(familleProcessor(1))
+                .writer(familleWriter())
                 .build();
+    }
+
+    @Bean
+    public Step processLcdvsStep() {
+        return stepBuilderFactory.get("processLcdvsStep")
+                .<Object[], FamilleDto>chunk(10)
+                .reader(lcdvsReader())
+                .processor(familleProcessor(2))
+                .writer(familleWriter())
+                .build();
+    }
+
+    @Bean
+    @StepScope
+    public ItemReader<Object[]> familleReader() {
+        List<Object[]> data = metFamilleRepository.findFamilleCodeAndDescriptionByLanguageCode("en_GB");
+        return new ListItemReader<>(data);
+    }
+
+    @Bean
+    @StepScope
+    public ItemReader<Object[]> lcdvsReader() {
+        List<Object[]> data = metFamilleRepository.findFamilleAndLcdvsCodeAndDescriptionByLanguageCode("en_GB");
+        return new ListItemReader<>(data);
+    }
+
+    @Bean
+    @StepScope
+    public ItemProcessor<Object[], FamilleDto> familleProcessor(int level) {
+        return item -> {
+            FamilleDto dto = new FamilleDto();
+            dto.setFamilleCode((String) item[0]);
+            dto.setDescription((String) item[1]);
+            if (level == 2) {
+                dto.setLcdvsCode((String) item[1]);
+                dto.setDescription((String) item[2]);
+            }
+            dto.setLevel(level);
+            return dto;
+        };
+    }
+
+    @Bean
+    @StepScope
+    public ItemWriter<FamilleDto> familleWriter() {
+        return items -> {
+            File file = new File("output.txt"); // Placeholder for actual file logic
+            for (FamilleDto item : items) {
+                // Write data to file or prepare for S3 upload
+            }
+            s3Utils.uploadFile("your-bucket-name", "path/to/s3/file", file);
+        };
     }
 }

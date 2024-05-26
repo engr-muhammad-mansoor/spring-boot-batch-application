@@ -6,6 +6,7 @@
       <list>
         <option value="$PROJECT_DIR$/CommonsStlTechPub/CommonsStlTechPub/pom.xml" />
         <option value="$PROJECT_DIR$/extractImportTridionBatch1/pom.xml" />
+        <option value="$PROJECT_DIR$/extractImportTridionBatch1/CommonsStlTechPub/CommonsStlTechPub/pom.xml" />
       </list>
     </option>
   </component>
