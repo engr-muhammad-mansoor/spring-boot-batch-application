@@ -1,8 +1,11 @@
 package com.accenture.exportmetadatabatch.config;
 
+
 import com.accenture.exportmetadatabatch.dtos.FamilleDto;
 import com.accenture.exportmetadatabatch.repositories.MetFamilleRepository;
 
+
+import com.accenture.techpubs.aws.S3Utils;
 import org.springframework.batch.core.Job;
 import org.springframework.batch.core.Step;
 import org.springframework.batch.core.configuration.annotation.EnableBatchProcessing;
@@ -38,30 +41,17 @@ public class BatchConfiguration {
 
     @Bean
     public Job exportMetadataJob() {
-        return jobBuilderFactory.get("exportMetadataJob")
-                .start(processFamilleStep())
-                .next(processLcdvsStep())
-                .build();
+        return jobBuilderFactory.get("exportMetadataJob").start(processFamilleStep()).next(processLcdvsStep()).build();
     }
 
     @Bean
     public Step processFamilleStep() {
-        return stepBuilderFactory.get("processFamilleStep")
-                .<Object[], FamilleDto>chunk(10)
-                .reader(familleReader())
-                .processor(familleProcessor(1))
-                .writer(familleWriter())
-                .build();
+        return stepBuilderFactory.get("processFamilleStep").<Object[], FamilleDto>chunk(10).reader(familleReader()).processor(familleProcessor(1)).writer(familleWriter()).build();
     }
 
     @Bean
     public Step processLcdvsStep() {
-        return stepBuilderFactory.get("processLcdvsStep")
-                .<Object[], FamilleDto>chunk(10)
-                .reader(lcdvsReader())
-                .processor(familleProcessor(2))
-                .writer(familleWriter())
-                .build();
+        return stepBuilderFactory.get("processLcdvsStep").<Object[], FamilleDto>chunk(10).reader(lcdvsReader()).processor(familleProcessor(2)).writer(familleWriter()).build();
     }
 
     @Bean

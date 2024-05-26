@@ -1,0 +1,302 @@
+[
+  {
+    "systemId": 1,
+    "publicationType": "California Emissions Warranty book",
+    "region": "NA"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "CI",
+    "region": "NA"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "eGuideWeb",
+    "region": "NA"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Emergency Guide",
+    "region": "NA"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Infotainment",
+    "region": "NA"
+  },
+  {
+    "systemId": 7,
+    "publicationType": "IVI",
+    "region": "NA"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Mobile APP",
+    "region": "NA"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Owner's Handbook",
+    "region": "NA"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Owner's Manual",
+    "region": "NA"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Parts",
+    "region": "NA"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Quick Guide",
+    "region": "NA"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "SI",
+    "region": "NA"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Supplement",
+    "region": "NA"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "TSB",
+    "region": "NA"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Warranty & Service Booklet",
+    "region": "NA"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "California Emissions Warranty book",
+    "region": "EE"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "CI",
+    "region": "EE"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "eGuideWeb",
+    "region": "EE"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Emergency Guide",
+    "region": "EE"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Infotainment",
+    "region": "EE"
+  },
+  {
+    "systemId": 7,
+    "publicationType": "IVI",
+    "region": "EE"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Mobile APP",
+    "region": "EE"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Owner's Handbook",
+    "region": "EE"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Owner's Manual",
+    "region": "EE"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Parts",
+    "region": "EE"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Quick Guide",
+    "region": "EE"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "SI",
+    "region": "EE"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Supplement",
+    "region": "EE"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "TSB",
+    "region": "EE"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Warranty & Service Booklet",
+    "region": "EE"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "California Emissions Warranty book",
+    "region": "MAS"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "CI",
+    "region": "MAS"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "eGuideWeb",
+    "region": "MAS"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Emergency Guide",
+    "region": "MAS"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Infotainment",
+    "region": "MAS"
+  },
+  {
+    "systemId": 7,
+    "publicationType": "IVI",
+    "region": "MAS"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Mobile APP",
+    "region": "MAS"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Owner's Handbook",
+    "region": "MAS"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Owner's Manual",
+    "region": "MAS"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Parts",
+    "region": "MAS"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Quick Guide",
+    "region": "MAS"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "SI",
+    "region": "MAS"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Supplement",
+    "region": "MAS"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "TSB",
+    "region": "MAS"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Warranty & Service Booklet",
+    "region": "MAS"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "California Emissions Warranty book",
+    "region": "SA"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "CI",
+    "region": "SA"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "eGuideWeb",
+    "region": "SA"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Emergency Guide",
+    "region": "SA"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Infotainment",
+    "region": "SA"
+  },
+  {
+    "systemId": 7,
+    "publicationType": "IVI",
+    "region": "SA"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Mobile APP",
+    "region": "SA"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Owner's Handbook",
+    "region": "SA"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Owner's Manual",
+    "region": "SA"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Parts",
+    "region": "SA"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Quick Guide",
+    "region": "SA"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "SI",
+    "region": "SA"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Supplement",
+    "region": "SA"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "TSB",
+    "region": "SA"
+  },
+  {
+    "systemId": 1,
+    "publicationType": "Warranty & Service Booklet",
+    "region": "SA"
+  }
+]
