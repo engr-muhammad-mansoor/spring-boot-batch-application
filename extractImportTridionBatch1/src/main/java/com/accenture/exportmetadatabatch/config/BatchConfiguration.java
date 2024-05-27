@@ -16,7 +16,8 @@ import org.springframework.batch.item.support.ListItemReader;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.context.properties.ConfigurationProperties;
 import javax.xml.bind.JAXBContext;
 import javax.xml.bind.JAXBException;
 import javax.xml.bind.Marshaller;
@@ -38,6 +39,9 @@ public class BatchConfiguration {
 
     @Autowired
     private S3Utils s3Utils;
+
+    @Value("${aws.s3.bucket-name}")
+    private String bucketName;
 
     @Bean
     public Job exportMetadataJob() {
@@ -111,9 +115,25 @@ public class BatchConfiguration {
     public ItemWriter<FamilleDto> familleWriter() {
         return items -> {
             File file = new File("output.xml");
-            convertToXml((List<FamilleDto>) items, file);
-            s3Utils.uploadFile("your-bucket-name", "path/to/s3/file", file);
+            try {
+                convertToXml((List<FamilleDto>) items, file);
+                s3Utils.uploadFile(bucketName, "path/to/s3/file", file);
+            } catch (Exception e) {
+                // If S3 upload fails, store the file locally
+                storeLocally(file, (List<FamilleDto>) items);
+            }
         };
+    }
+
+    private void storeLocally(File file, List<FamilleDto> items) {
+        try {
+            // Write data to the local file
+            convertToXml(items, file);
+            System.out.println("Data stored locally: " + file.getAbsolutePath());
+        } catch (Exception ex) {
+            // Handle any exceptions during local storage
+            System.err.println("Failed to store data locally: " + ex.getMessage());
+        }
     }
 
     private void convertToXml(List<FamilleDto> items, File file) throws JAXBException {
