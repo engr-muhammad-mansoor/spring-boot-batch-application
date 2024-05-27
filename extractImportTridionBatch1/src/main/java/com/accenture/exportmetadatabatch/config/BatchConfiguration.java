@@ -1,10 +1,7 @@
 package com.accenture.exportmetadatabatch.config;
 
-
 import com.accenture.exportmetadatabatch.dtos.FamilleDto;
 import com.accenture.exportmetadatabatch.repositories.MetFamilleRepository;
-
-
 import com.accenture.techpubs.aws.S3Utils;
 import org.springframework.batch.core.Job;
 import org.springframework.batch.core.Step;
@@ -20,6 +17,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import javax.xml.bind.JAXBContext;
+import javax.xml.bind.JAXBException;
+import javax.xml.bind.Marshaller;
 import java.io.File;
 import java.util.List;
 
@@ -41,17 +41,30 @@ public class BatchConfiguration {
 
     @Bean
     public Job exportMetadataJob() {
-        return jobBuilderFactory.get("exportMetadataJob").start(processFamilleStep()).next(processLcdvsStep()).build();
+        return jobBuilderFactory.get("exportMetadataJob")
+                .start(processFamilleStep())
+                .next(processLcdvsStep())
+                .build();
     }
 
     @Bean
     public Step processFamilleStep() {
-        return stepBuilderFactory.get("processFamilleStep").<Object[], FamilleDto>chunk(10).reader(familleReader()).processor(familleProcessor(1)).writer(familleWriter()).build();
+        return stepBuilderFactory.get("processFamilleStep")
+                .<Object[], FamilleDto>chunk(10)
+                .reader(familleReader())
+                .processor(familleProcessorLevel1())
+                .writer(familleWriter())
+                .build();
     }
 
     @Bean
     public Step processLcdvsStep() {
-        return stepBuilderFactory.get("processLcdvsStep").<Object[], FamilleDto>chunk(10).reader(lcdvsReader()).processor(familleProcessor(2)).writer(familleWriter()).build();
+        return stepBuilderFactory.get("processLcdvsStep")
+                .<Object[], FamilleDto>chunk(10)
+                .reader(lcdvsReader())
+                .processor(familleProcessorLevel2())
+                .writer(familleWriter())
+                .build();
     }
 
     @Bean
@@ -70,16 +83,25 @@ public class BatchConfiguration {
 
     @Bean
     @StepScope
-    public ItemProcessor<Object[], FamilleDto> familleProcessor(int level) {
+    public ItemProcessor<Object[], FamilleDto> familleProcessorLevel1() {
         return item -> {
             FamilleDto dto = new FamilleDto();
             dto.setFamilleCode((String) item[0]);
             dto.setDescription((String) item[1]);
-            if (level == 2) {
-                dto.setLcdvsCode((String) item[1]);
-                dto.setDescription((String) item[2]);
-            }
-            dto.setLevel(level);
+            dto.setLevel(1);
+            return dto;
+        };
+    }
+
+    @Bean
+    @StepScope
+    public ItemProcessor<Object[], FamilleDto> familleProcessorLevel2() {
+        return item -> {
+            FamilleDto dto = new FamilleDto();
+            dto.setFamilleCode((String) item[0]);
+            dto.setLcdvsCode((String) item[1]);
+            dto.setDescription((String) item[2]);
+            dto.setLevel(2);
             return dto;
         };
     }
@@ -88,11 +110,33 @@ public class BatchConfiguration {
     @StepScope
     public ItemWriter<FamilleDto> familleWriter() {
         return items -> {
-            File file = new File("output.txt"); // Placeholder for actual file logic
-            for (FamilleDto item : items) {
-                // Write data to file or prepare for S3 upload
-            }
+            File file = new File("output.xml");
+            convertToXml((List<FamilleDto>) items, file);
             s3Utils.uploadFile("your-bucket-name", "path/to/s3/file", file);
         };
+    }
+
+    private void convertToXml(List<FamilleDto> items, File file) throws JAXBException {
+        JAXBContext jaxbContext = JAXBContext.newInstance(FamilleDtoWrapper.class);
+        Marshaller marshaller = jaxbContext.createMarshaller();
+        marshaller.setProperty(Marshaller.JAXB_FORMATTED_OUTPUT, true);
+
+        FamilleDtoWrapper wrapper = new FamilleDtoWrapper();
+        wrapper.setItems(items);
+
+        marshaller.marshal(wrapper, file);
+    }
+
+    // Wrapper class for JAXB marshalling
+    public static class FamilleDtoWrapper {
+        private List<FamilleDto> items;
+
+        public List<FamilleDto> getItems() {
+            return items;
+        }
+
+        public void setItems(List<FamilleDto> items) {
+            this.items = items;
+        }
     }
 }
