@@ -199,7 +199,7 @@ public class RESTClient<T, V> {
      * @param keyStorePassword   client keystore password
      * @param trustStore         server root ca certificate
      * @param trustStorePassword server keystore password
-     * @param keyPassword        client private key // Q^F^VwI@e8^n * FgRpbBwb7
+     * @param keyPassword        client private key password
      */
     public RESTClient(T input, String url, Map<String, String> headers, Map<String, String> queryString, Class<V> outputType, boolean useSSL, Resource keyStore, String keyStorePassword, String keyPassword, Resource trustStore, String trustStorePassword) {
         this.input = input;
