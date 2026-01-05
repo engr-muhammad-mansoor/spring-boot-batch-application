@@ -24,6 +24,7 @@ import javax.xml.bind.Marshaller;
 import java.io.File;
 import java.util.List;
 
+
 @Configuration
 @EnableBatchProcessing
 public class BatchConfiguration {
@@ -46,6 +47,13 @@ public class BatchConfiguration {
     @Bean
     public Job exportMetadataJob() {
         return jobBuilderFactory.get("exportMetadataJob")
+                .start(processFamilleStep())
+                .next(processLcdvsStep())
+                .build();
+    }
+    @Bean
+    public Job yourJob() {
+        return jobBuilderFactory.get("yourJob")
                 .start(processFamilleStep())
                 .next(processLcdvsStep())
                 .build();

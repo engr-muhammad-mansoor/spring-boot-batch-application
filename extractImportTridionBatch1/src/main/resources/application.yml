@@ -3,10 +3,12 @@ spring:
     jdbc:
       initialize-schema: always
     job:
-      enabled: false
+      enabled: true
     extractImportTridion:
-      schedule: ${CRON_EXP:* * * * * MON-FRI}  # Executes every weekday at 01:30 AM
-
+#      schedule: ${CRON_EXP:* * * * * MON-FRI}  # Executes every weekday at 01:30 AM
+       schedule: ${CRON_EXP:0 */1 * * * *}
+main:
+  allow-bean-definition-overriding: true
 tridion:
   url: "http://tridion.example.com/api"
   username: "tridionUser"
@@ -22,10 +24,14 @@ beInformed:
   verifyEndpoint: "/api/beinformed/metadata-verification"
 
   datasource:
-    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/sat}
-    username: ${DATABASE_USERNAME:postgres}
-    password: ${DATABASE_PASSWORD:postgres}
-    driver-class-name: ${DATABASE_CLASS_NAME:org.postgresql.Driver}
+#    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/sat}
+#    username: ${DATABASE_USERNAME:postgres}
+#    password: ${DATABASE_PASSWORD:postgres}
+#    driver-class-name: ${DATABASE_CLASS_NAME:org.postgresql.Driver}
+    url: ${DATABASE_URL:jdbc:mysql://localhost:3306/public}
+    username: ${DATABASE_USERNAME:root}
+    password: ${DATABASE_PASSWORD:your_password_here}
+    driver-class-name: ${DATABASE_CLASS_NAME:com.mysql.cj.jdbc.Driver}
 
   jpa:
     hibernate:
@@ -44,7 +50,8 @@ beInformed:
 
 aws:
   s3:
-    bucket-name: your-bucket-name
-    region: your-region
-    access-key: ${AWS_ACCESS_KEY}
-    secret-key: ${AWS_SECRET_KEY}
+    accessKey: ${S3_ACCESS_KEY:your_access_key_here}
+    secretKey: ${S3_SECRET_KEY:your_secret_key_here}
+    region: ${S3_REGION:eu-central-1}
+    bucket-name: ${S3_BUCKET_NAME:your-bucket-name}
+    processedFolder: "s3://your-bucket-name/batch/metadata/reftech/"
